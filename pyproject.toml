@@ -3,7 +3,7 @@ name = "humanoid-interfaces"
 version = "0.1.0"
 description = "Shared message definitions for the humanoid stack"
 requires-python = ">=3.10"
-dependencies = ["pydantic>=2.6"]
+dependencies = ["pydantic>=2.6", "pycdr2>=1.0"]
 
 [project.optional-dependencies]
 test = ["pytest>=8"]
