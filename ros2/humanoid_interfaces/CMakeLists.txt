@@ -24,7 +24,7 @@ target_include_directories(safety_frame
     "$<BUILD_INTERFACE:${SAFETY_FRAME_DIR}/..>"
     "$<INSTALL_INTERFACE:include/${PROJECT_NAME}>"
 )
-install(FILES ${SAFETY_FRAME_DIR}/frame.h DESTINATION include/${PROJECT_NAME}/safety_frame)
+install(FILES ${SAFETY_FRAME_DIR}/frame.h ${SAFETY_FRAME_DIR}/safety_codes.h DESTINATION include/${PROJECT_NAME}/safety_frame)
 install(TARGETS safety_frame EXPORT export_safety_frame ARCHIVE DESTINATION lib)
 ament_export_targets(export_safety_frame)
 
