@@ -1,11 +1,31 @@
 cmake_minimum_required(VERSION 3.8)
-project(humanoid_interfaces)
+project(humanoid_interfaces C CXX)
 find_package(ament_cmake REQUIRED)
 find_package(rosidl_default_generators REQUIRED)
+find_package(builtin_interfaces REQUIRED)
 rosidl_generate_interfaces(${PROJECT_NAME}
   "msg/JoyCommand.msg"
   "msg/Heartbeat.msg"
   "msg/RobotStatus.msg"
   "msg/PolicySwitched.msg"
+  "msg/SafetyStatus.msg"
+  DEPENDENCIES builtin_interfaces
 )
+
+# ARTI-H1 ESP32 safety link frame codec (pure C, no ROS): the one copy at the repository root (safety_frame/),
+# shared with the firmware. Consumers: find_package(humanoid_interfaces) and link humanoid_interfaces::safety_frame,
+# then #include "safety_frame/frame.h". REALPATH: works when this package is symlinked into a workspace.
+get_filename_component(SAFETY_FRAME_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../safety_frame" REALPATH)
+add_library(safety_frame STATIC ${SAFETY_FRAME_DIR}/frame.c)
+set_target_properties(safety_frame PROPERTIES POSITION_INDEPENDENT_CODE ON)
+target_include_directories(safety_frame
+  PRIVATE ${SAFETY_FRAME_DIR}  # frame.c includes "frame.h"
+  PUBLIC
+    "$<BUILD_INTERFACE:${SAFETY_FRAME_DIR}/..>"
+    "$<INSTALL_INTERFACE:include/${PROJECT_NAME}>"
+)
+install(FILES ${SAFETY_FRAME_DIR}/frame.h DESTINATION include/${PROJECT_NAME}/safety_frame)
+install(TARGETS safety_frame EXPORT export_safety_frame ARCHIVE DESTINATION lib)
+ament_export_targets(export_safety_frame)
+
 ament_package()

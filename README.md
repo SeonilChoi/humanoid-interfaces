@@ -21,3 +21,13 @@ uv venv && uv pip install -e .[test] && uv run pytest
 `src/humanoid_interfaces/ros2.py` mirrors them as CDR structs (pycdr2), so the gateway can send the same bytes
 over Zenoh without a ROS 2 install; on the robot the Zenoh-ROS 2 bridge maps `humanoid/<topic>` to
 `/humanoid/<topic>`. `tests/test_ros2.py` checks that the structs match the .msg files.
+
+## ARTI-H1 only (branch `arti-h1`)
+
+- `safety_frame/`: the serial frame codec between the controller and the ARTI-H1 ESP32 safety board (pure C, no
+  libc, no ROS). It is the only copy. The firmware (`humanoid-ws` `arti-h1`, `firmware/safety-esp32`) takes it with
+  PlatformIO `lib_deps = symlink://../../humanoid-interfaces/safety_frame`; the controller links
+  `humanoid_interfaces::safety_frame` (installed by the ROS 2 package) and includes `"safety_frame/frame.h"`.
+  Bump `PROTO_MAJOR` on any incompatible change.
+- `SafetyStatus.msg`: the safety board as the controller's `safety_link` node sees it (`safety_link/status`). Robot
+  internal, so it has no CDR mirror in `ros2.py`.
