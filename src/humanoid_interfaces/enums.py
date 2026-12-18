@@ -19,7 +19,7 @@ class TaskResult(str, Enum):
 class TaskSource(str, Enum):
     """Who asked for the task. Set by the receiving side, never by the requester."""
 
-    CLAUDE = "claude"
+    LLM = "llm"
     BEHAVIOR = "behavior"
     OPERATOR = "operator"
     JOYSTICK = "joystick"
@@ -70,7 +70,7 @@ class StopLevel(str, Enum):
 
 class Link(str, Enum):
     OK = "ok"
-    CLAUDE_LOST = "claude_lost"
+    LLM_LOST = "llm_lost"
     LOCAL_LOST = "local_lost"
 
 

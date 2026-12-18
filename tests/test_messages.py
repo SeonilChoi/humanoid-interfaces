@@ -34,7 +34,7 @@ def test_unknown_policy_and_extra_fields_rejected():
     with pytest.raises(ValidationError):
         JoyCommand(source="gateway", valid_for=0.5, request="fly")
     with pytest.raises(ValidationError):
-        TaskEnded(task_id="t", source=TaskSource.CLAUDE, result=TaskResult.SUCCEEDED, seq=1, bogus=1)
+        TaskEnded(task_id="t", source=TaskSource.LLM, result=TaskResult.SUCCEEDED, seq=1, bogus=1)
 
 
 def test_emotion_list_single_source():
