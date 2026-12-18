@@ -22,7 +22,7 @@ extern "C" {
 #define FRAME_MAX_PAYLOAD 32
 #define FRAME_OVERHEAD 6 /* sync x2, type, len, crc x2 */
 
-#define PROTO_MAJOR 1
+#define PROTO_MAJOR 2
 #define PROTO_MINOR 0
 
 /* host -> ESP32 */
@@ -39,8 +39,6 @@ extern "C" {
 
 /* HOST_CMD flags */
 #define CMD_POWER_REQ 0x01   /* host wants motor power on */
-#define CMD_SOFT_ESTOP 0x02  /* software e-stop active: host is trying to stand */
-#define CMD_STOOD 0x04       /* during software e-stop: robot reached stand */
 #define CMD_TOF_CAL 0x08     /* rising edge: take the current ToF frame as the floor baseline */
 
 /* HOST_CMD mode */

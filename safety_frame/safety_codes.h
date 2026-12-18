@@ -23,7 +23,7 @@ typedef enum {
     TRIP_HOST_OFF = 3,   /* host cleared the power request */
     TRIP_CHAIN_OPEN = 4, /* motor voltage dropped: an e-stop or the wireless relay opened */
     TRIP_ARM_FAIL = 5,   /* coil on but motor voltage never came up */
-    TRIP_SOFT_ESTOP = 6, /* software e-stop: robot did not stand in time */
+    /* 6: not used */
     TRIP_FAULT = 7       /* a latched fault */
 } trip_reason_t;
 
