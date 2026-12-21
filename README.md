@@ -17,7 +17,7 @@ uv venv && uv pip install -e .[test] && uv run pytest
 
 ## ROS 2 messages (stage 2 on)
 
-`ros2/humanoid_interfaces/msg/` holds the ROS 2 package (JoyCommand, Heartbeat, RobotStatus, PolicySwitched).
+`ros2/humanoid_interfaces/msg/` holds the ROS 2 package (JoyCommand, Heartbeat, RobotStatus, PolicySwitched, Speech).
 `src/humanoid_interfaces/ros2.py` mirrors them as CDR structs (pycdr2), so the gateway can send the same bytes
 over Zenoh without a ROS 2 install; on the robot the Zenoh-ROS 2 bridge maps `humanoid/<topic>` to
 `/humanoid/<topic>`. `tests/test_ros2.py` checks that the structs match the .msg files.

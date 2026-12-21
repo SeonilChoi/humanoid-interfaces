@@ -9,6 +9,7 @@ rosidl_generate_interfaces(${PROJECT_NAME}
   "msg/RobotStatus.msg"
   "msg/PolicySwitched.msg"
   "msg/SafetyStatus.msg"
+  "msg/Speech.msg"
   DEPENDENCIES builtin_interfaces
 )
 
