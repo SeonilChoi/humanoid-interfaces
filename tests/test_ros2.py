@@ -31,7 +31,7 @@ def struct_fields(cls):
     return out
 
 
-@pytest.mark.parametrize("name", ["JoyCommand", "Heartbeat", "RobotStatus", "PolicySwitched"])
+@pytest.mark.parametrize("name", ["JoyCommand", "Heartbeat", "RobotStatus", "PolicySwitched", "Speech"])
 def test_struct_matches_msg(name):
     assert struct_fields(getattr(ros2, name)) == msg_fields(name)
 
@@ -49,3 +49,9 @@ def test_joy_round_trip():
     c = ros2.joy_to_cdr(m, seq=7)
     back = ros2.JoyCommand.deserialize(c.serialize())
     assert back == c and back.request == 1 and back.source == 2 and back.vx == pytest.approx(0.1)
+
+
+def test_speech_round_trip():
+    m = ros2.speech("hello", seq=3)
+    back = ros2.Speech.deserialize(m.serialize())
+    assert (back.text, back.seq, back.source) == ("hello", 3, ros2.SOURCE[CommandSource.GATEWAY])

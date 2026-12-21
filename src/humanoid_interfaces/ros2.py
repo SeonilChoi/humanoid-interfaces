@@ -24,6 +24,7 @@ KEY_GATEWAY_HEARTBEAT = "humanoid/gateway_heartbeat"
 KEY_ROBOT_HEARTBEAT = "humanoid/robot_heartbeat"
 KEY_ROBOT_STATUS = "humanoid/robot_status"
 KEY_POLICY_SWITCHED = "humanoid/policy_switched"
+KEY_SPEECH = "humanoid/speech"
 
 SOURCE = {CommandSource.HUMAN: 0, CommandSource.BEHAVIOR: 1, CommandSource.GATEWAY: 2}
 REQUEST_NONE = 0
@@ -63,6 +64,16 @@ class Heartbeat(IdlStruct, typename=PREFIX + "Heartbeat_"):
     stamp: float64
     component: str
     counter: uint32
+
+
+@dataclass
+class Speech(IdlStruct, typename=PREFIX + "Speech_"):
+    major: uint16
+    minor: uint16
+    stamp: float64
+    seq: uint32
+    source: uint8
+    text: str
 
 
 @dataclass
@@ -109,3 +120,7 @@ def joy_to_cdr(cmd: JoyCommandModel, seq: int) -> "JoyCommand":
 
 def heartbeat(component: str, counter: int) -> Heartbeat:
     return Heartbeat(major=MAJOR, minor=MINOR, stamp=time.time(), component=component, counter=counter)
+
+
+def speech(text: str, seq: int, source: CommandSource = CommandSource.GATEWAY) -> Speech:
+    return Speech(major=MAJOR, minor=MINOR, stamp=time.time(), seq=seq, source=SOURCE[source], text=text)

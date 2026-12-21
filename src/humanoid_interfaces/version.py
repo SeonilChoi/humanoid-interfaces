@@ -7,7 +7,7 @@ Major: any change to an existing message's fields.
 from __future__ import annotations
 
 MAJOR = 1
-MINOR = 0
+MINOR = 1  # 1: Speech
 VERSION = (MAJOR, MINOR)
 
 

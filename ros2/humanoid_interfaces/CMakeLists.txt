@@ -7,5 +7,6 @@ rosidl_generate_interfaces(${PROJECT_NAME}
   "msg/Heartbeat.msg"
   "msg/RobotStatus.msg"
   "msg/PolicySwitched.msg"
+  "msg/Speech.msg"
 )
 ament_package()
