@@ -15,8 +15,10 @@ rosidl_generate_interfaces(${PROJECT_NAME}
 
 # ARTI-H1 ESP32 safety link frame codec (pure C, no ROS): the one copy at the repository root (safety_frame/),
 # shared with the firmware. Consumers: find_package(humanoid_interfaces) and link humanoid_interfaces::safety_frame,
-# then #include "safety_frame/frame.h". REALPATH: works when this package is symlinked into a workspace.
-get_filename_component(SAFETY_FRAME_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../safety_frame" REALPATH)
+# then #include "safety_frame/frame.h". The package directory is resolved first, so this also works when only this
+# directory is symlinked into a workspace (REALPATH on the joined path folds ".." before following the link).
+get_filename_component(HUMANOID_INTERFACES_PKG_DIR "${CMAKE_CURRENT_SOURCE_DIR}" REALPATH)
+get_filename_component(SAFETY_FRAME_DIR "${HUMANOID_INTERFACES_PKG_DIR}/../../safety_frame" ABSOLUTE)
 add_library(safety_frame STATIC ${SAFETY_FRAME_DIR}/frame.c)
 set_target_properties(safety_frame PROPERTIES POSITION_INDEPENDENT_CODE ON)
 target_include_directories(safety_frame
